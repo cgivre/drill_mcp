@@ -51,5 +51,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optimized connection pooling
 - Minimal dependencies for fast startup
 
-[Unreleased]: https://github.com/yourusername/drill-mcp/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/yourusername/drill-mcp/compare/v0.1.0...master
 [0.1.0]: https://github.com/yourusername/drill-mcp/releases/tag/v0.1.0

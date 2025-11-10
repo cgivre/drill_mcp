@@ -34,6 +34,12 @@ Enhancement suggestions are welcomed! Please include:
    cd drill-mcp
    ```
 
+   Then set up the upstream remote:
+   ```bash
+   git remote add upstream https://github.com/originalrepo/drill-mcp.git
+   git fetch upstream master
+   ```
+
 2. **Create a Branch**: Create a feature branch
    ```bash
    git checkout -b feature/description-of-feature
