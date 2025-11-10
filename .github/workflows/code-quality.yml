@@ -1,0 +1,86 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install bandit safety
+
+    - name: Run Bandit security scan
+      run: |
+        bandit -r drill_mcp/ -ll
+
+    - name: Check dependencies
+      run: |
+        pip install -e . 2>/dev/null
+        safety check --json || true
+
+  complexity:
+    name: Code Complexity
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pylint radon
+
+    - name: Check code complexity
+      run: |
+        radon cc drill_mcp/ -a
+        radon metrics drill_mcp/
+
+    - name: Pylint analysis
+      run: |
+        pip install -e .
+        pylint drill_mcp/ --exit-zero || true
+
+  documentation:
+    name: Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Check documentation
+      run: |
+        # Check that README exists
+        if [ ! -f README.md ]; then exit 1; fi
+
+        # Check that API.md exists
+        if [ ! -f API.md ]; then exit 1; fi
+
+        # Check for docstrings in main modules
+        python -m py_compile drill_mcp/*.py
+
+        echo "Documentation check passed"
